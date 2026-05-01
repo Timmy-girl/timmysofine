@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timmysofine · AI Content Strategist & Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06050a;--bg2:#0d0c14;--bg3:#14121e;
+  --cream:#ede8df;--cream2:#b8b0a0;
+  --gold:#d4a84b;--gold2:#f0c96a;--gold3:#7a5e28;--gold4:rgba(212,168,75,0.12);
+  --muted:#5a5660;--border:rgba(212,168,75,0.13);--border2:rgba(212,168,75,0.06);
+  --font-head:'Cormorant Garamond',serif;--font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--font-body);font-weight:300;font-size:15px;line-height:1.65;overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+#cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:transform .1s,width .2s,height .2s,opacity .2s;mix-blend-mode:screen}
+#cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(212,168,75,0.4);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s,width .3s,height .3s,border-color .3s;transition-timing-function:cubic-bezier(0.25,0.46,0.45,0.94)}
+body:has(a:hover) #cursor-ring,body:has(button:hover) #cursor-ring{width:56px;height:56px;border-color:var(--gold)}
+body:has(a:hover) #cursor{width:4px;height:4px}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;opacity:.4}
+
+/* PAGES */
+.page{min-height:100vh;width:100%;position:relative;overflow:hidden;display:none;flex-direction:column}
+.page.active{display:flex}
+
+/* NAV */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;height:68px;display:flex;align-items:center;justify-content:space-between;transition:background .4s,border-bottom .4s}
+#navbar.scrolled{background:rgba(6,5,10,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--font-head);font-weight:700;font-size:1.2rem;color:var(--cream);text-decoration:none;letter-spacing:.02em}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2.5rem;align-items:center;list-style:none}
+.nav-links a{font-size:.72rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;cursor:none}
+.nav-links a:hover,.nav-links a.active-page{color:var(--cream)}
+.nav-cta{color:var(--gold)!important;border:1px solid var(--gold3);padding:8px 22px;border-radius:1px;transition:all .25s!important}
+.nav-cta:hover{background:var(--gold)!important;color:var(--bg)!important}
+
+/* BG LAYERS */
+.bg-orb{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;opacity:.35;animation:drift 8s ease-in-out infinite alternate}
+.bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,168,75,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,75,.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.bg-lines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(212,168,75,.025) 60px);pointer-events:none}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.1)}}
+
+/* PAGE 1: HERO */
+#p-home{justify-content:center;align-items:stretch}
+#p-home .bg-orb.o1{width:600px;height:600px;background:radial-gradient(circle,#d4a84b,transparent 70%);top:-100px;right:-100px;animation-duration:10s}
+#p-home .bg-orb.o2{width:400px;height:400px;background:radial-gradient(circle,#5a2d82,transparent 70%);bottom:-50px;left:-80px;animation-duration:7s;animation-direction:alternate-reverse}
+#p-home .bg-orb.o3{width:300px;height:300px;background:radial-gradient(circle,#1a4a8a,transparent 70%);top:40%;left:40%;animation-duration:12s}
+
+.hero-wrap{display:grid;grid-template-columns:1.15fr 0.85fr;min-height:100vh;padding-top:68px}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 5% 60px;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.66rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .1s forwards}
+.hero-eyebrow::before{content:'';width:36px;height:1px;background:var(--gold)}
+.hero-eyebrow::after{content:'';flex:1;max-width:36px;height:1px;background:linear-gradient(to right,var(--gold),transparent)}
+.hero-name{font-family:var(--font-head);font-size:clamp(3.5rem,6vw,7rem);font-weight:700;line-height:.92;letter-spacing:-.03em;color:var(--cream);margin-bottom:.4rem;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-name em{font-style:italic;color:var(--gold);display:block}
+.hero-handle{font-size:.82rem;color:var(--muted);letter-spacing:.08em;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero-handle b{color:var(--gold);font-weight:400}
+.hero-desc{font-size:1.05rem;color:var(--cream2);line-height:1.9;max-width:480px;margin-bottom:3rem;font-weight:300;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-desc strong{color:var(--cream);font-weight:500}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:3rem;opacity:0;animation:fadeUp .8s .5s forwards}
+.chip{font-size:.64rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;padding:7px 16px;border:1px solid var(--border);color:var(--muted);border-radius:1px;transition:all .3s;cursor:none;position:relative;overflow:hidden}
+.chip::after{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s;z-index:-1}
+.chip:hover{color:var(--bg);border-color:var(--gold)}
+.chip:hover::after{transform:scaleX(1)}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .6s forwards}
+.btn-gold{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;background:var(--gold);color:var(--bg);font-family:var(--font-body);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:none;border-radius:1px;transition:all .3s;cursor:none;position:relative;overflow:hidden}
+.btn-gold::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .3s}
+.btn-gold:hover::after{opacity:.1}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:15px 34px;border:1px solid var(--border);color:var(--cream2);font-family:var(--font-body);font-size:.72rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:1px;transition:all .3s;cursor:none;background:transparent}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero-right{position:relative;overflow:hidden}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 0%,transparent 30%);z-index:2;pointer-events:none}
+.hero-right img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.6;filter:sepia(20%) contrast(1.1);transition:transform 6s ease}
+.hero-right:hover img{transform:scale(1.03)}
+.hero-stat-bar{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(6,5,10,.97));padding:4rem 3rem 3rem;z-index:3;display:flex;gap:3rem}
+.hstat-n{font-family:var(--font-head);font-size:2rem;font-weight:700;color:var(--gold);line-height:1}
+.hstat-l{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+/* SCROLL INDICATOR */
+.scroll-hint{position:absolute;bottom:2.5rem;left:5%;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeIn 1s 1.5s forwards;z-index:5}
+.scroll-hint span{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.scroll-line{width:40px;height:1px;background:linear-gradient(to right,var(--gold),transparent);animation:scrollPulse 2s 1.5s infinite}
+@keyframes scrollPulse{0%,100%{width:40px;opacity:.4}50%{width:60px;opacity:1}}
+
+/* BRANDS TICKER */
+.brands-section{padding:2.5rem 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;position:relative;z-index:2}
+.brands-track{display:flex;gap:0;width:max-content;animation:ticker 20s linear infinite}
+.brands-track:hover{animation-play-state:paused}
+.brand-item{display:flex;align-items:center;gap:2rem;padding:0 3rem;border-right:1px solid var(--border);white-space:nowrap;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.brand-item:hover{color:var(--gold)}
+.brand-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;opacity:.5}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* PAGE NAV DOTS */
+.page-nav{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:1001;display:flex;flex-direction:column;gap:12px}
+.p-dot{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);background:transparent;transition:all .3s;cursor:none;padding:0}
+.p-dot.active{background:var(--gold);border-color:var(--gold);transform:scale(1.3)}
+.p-dot:hover{border-color:var(--gold)}
+.p-dot-label{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:0;white-space:nowrap;transition:opacity .2s;pointer-events:none}
+.p-dot:hover .p-dot-label{opacity:1}
+
+/* SHARED SECTION */
+.inner{padding:120px 5%;position:relative;z-index:2;max-width:1400px;margin:0 auto}
+.sec-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.64rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.sec-eyebrow::before{content:'';width:30px;height:1px;background:var(--gold)}
+.sec-h{font-family:var(--font-head);font-size:clamp(2.2rem,4vw,4rem);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--cream);margin-bottom:1.5rem}
+.sec-h em{font-style:italic;color:var(--gold)}
+.sec-sub{font-size:.98rem;color:var(--muted);max-width:560px;line-height:1.9;margin-bottom:4.5rem;font-weight:300}
+
+/* PAGE 2: ABOUT + ICP */
+#p-about .bg-orb.o1{width:700px;height:700px;background:radial-gradient(circle,#4a2010,transparent 70%);top:-200px;right:-200px}
+#p-about .bg-orb.o2{width:400px;height:400px;background:radial-gradient(circle,#0a2a4a,transparent 70%);bottom:0;left:-100px;animation-duration:9s}
+
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:7rem;align-items:start}
+.about-sticky{position:sticky;top:120px}
+.about-photo-wrap{width:100%;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--border);position:relative;margin-top:2.5rem}
+.about-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:sepia(15%);transition:transform 5s ease}
+.about-photo-wrap:hover img{transform:scale(1.04)}
+.about-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,10,.5),transparent 40%)}
+.astats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:1.5rem}
+.astat{background:var(--bg2);padding:1.5rem 1.2rem;text-align:center;transition:background .2s}
+.astat:hover{background:var(--bg3)}
+.astat-n{font-family:var(--font-head);font-size:1.8rem;font-weight:700;color:var(--gold);line-height:1}
+.astat-l{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+
+.about-content p{font-size:1rem;color:var(--muted);line-height:1.95;margin-bottom:1.75rem;font-weight:300}
+.about-content p strong{color:var(--cream);font-weight:500}
+.skill-pills{display:flex;flex-wrap:wrap;gap:8px;margin:2.5rem 0}
+.spill{font-size:.66rem;font-weight:400;letter-spacing:.08em;padding:7px 18px;border:1px solid var(--border);color:var(--cream2);transition:all .25s;cursor:none}
+.spill:hover{border-color:var(--gold);color:var(--gold);background:var(--gold4)}
+.open-box{background:linear-gradient(135deg,rgba(212,168,75,.09),rgba(212,168,75,.02));border:1px solid var(--gold3);padding:2rem;margin-top:2.5rem;position:relative;overflow:hidden}
+.open-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,var(--gold),transparent)}
+.open-label{font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.open-box p{font-size:.88rem;color:var(--cream2);line-height:1.75}
+
+/* ICP GRID */
+.icp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:6rem}
+.icp-card{background:var(--bg2);padding:2.75rem 2.5rem;transition:background .3s;position:relative;overflow:hidden}
+.icp-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.icp-card:hover{background:var(--bg3)}
+.icp-card:hover::before{transform:scaleX(1)}
+.icp-emoji{font-size:1.8rem;margin-bottom:1.5rem;display:block}
+.icp-role{font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.icp-pain{font-family:var(--font-head);font-style:italic;font-size:1.05rem;color:var(--cream2);line-height:1.65;margin-bottom:1.5rem;padding-left:1.2rem;border-left:2px solid var(--gold3)}
+.icp-solve{font-size:.85rem;color:var(--muted);line-height:1.85}
+.icp-solve strong{color:var(--cream2);font-weight:400}
+
+/* PAGE 3: SERVICES */
+#p-services .bg-orb.o1{width:500px;height:500px;background:radial-gradient(circle,#2a1a00,transparent 70%);top:10%;left:-100px}
+#p-services .bg-orb.o2{width:600px;height:600px;background:radial-gradient(circle,#0a1a3a,transparent 70%);bottom:-100px;right:-100px;animation-duration:11s}
+
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.svc-card{background:var(--bg2);border:1px solid var(--border);padding:2.75rem;position:relative;transition:all .35s;overflow:hidden;cursor:none}
+.svc-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold4),transparent);opacity:0;transition:opacity .35s}
+.svc-card:hover{border-color:var(--gold3);transform:translateY(-5px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.svc-card:hover::after{opacity:1}
+.svc-card.featured{border-color:var(--gold3)}
+.svc-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.svc-badge{position:absolute;top:2rem;right:2rem;font-size:.56rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:5px 12px;background:rgba(212,168,75,.12);color:var(--gold);border:1px solid var(--gold3)}
+.svc-type{font-size:.6rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.svc-type::before{content:'';width:18px;height:1px;background:var(--gold)}
+.svc-card h3{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--cream);margin-bottom:.85rem;line-height:1.3;padding-right:5rem;position:relative;z-index:1}
+.svc-card>p{font-size:.84rem;color:var(--muted);line-height:1.85;margin-bottom:1.75rem;position:relative;z-index:1}
+.svc-list{list-style:none;margin-bottom:1.75rem;position:relative;z-index:1}
+.svc-list li{font-size:.78rem;color:var(--cream2);padding:7px 0;border-bottom:1px solid var(--border2);display:flex;align-items:flex-start;gap:12px;line-height:1.5}
+.svc-list li::before{content:'→';color:var(--gold);font-size:.7rem;flex-shrink:0;margin-top:1px}
+.svc-list li:last-child{border-bottom:none}
+.svc-price{font-family:var(--font-head);font-size:1.6rem;font-weight:700;color:var(--cream);position:relative;z-index:1}
+.svc-price span{font-family:var(--font-body);font-size:.74rem;font-weight:300;color:var(--muted);letter-spacing:.04em}
+
+/* PAGE 4: WORK */
+#p-work .bg-orb.o1{width:600px;height:600px;background:radial-gradient(circle,#1a3a10,transparent 70%);top:-150px;right:-150px;animation-duration:9s}
+#p-work .bg-orb.o2{width:400px;height:400px;background:radial-gradient(circle,#2a1040,transparent 70%);bottom:-50px;left:-100px}
+
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.proj-card{background:var(--bg2);border:1px solid var(--border);padding:2.5rem;position:relative;transition:all .35s;overflow:hidden;cursor:none}
+.proj-card::before{content:'';position:absolute;inset:0;background:var(--gold4);opacity:0;transition:opacity .35s}
+.proj-card:hover{border-color:rgba(212,168,75,.4);transform:translateY(-5px);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.proj-card:hover::before{opacity:1}
+.proj-card.wide{grid-column:span 2}
+.proj-badge{position:absolute;top:1.5rem;right:1.5rem;font-size:.56rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;background:rgba(212,168,75,.1);color:var(--gold);border:1px solid var(--gold3)}
+.proj-brand{font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.85rem;display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+.proj-brand::before{content:'';width:14px;height:1px;background:var(--gold)}
+.proj-card h3{font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--cream);margin-bottom:.85rem;line-height:1.3;padding-right:5rem;position:relative;z-index:1}
+.proj-card p{font-size:.82rem;color:var(--muted);line-height:1.85;margin-bottom:1.25rem;position:relative;z-index:1}
+.proj-strat{font-size:.76rem;color:var(--cream2);font-style:italic;border-left:2px solid var(--gold3);padding-left:14px;margin-bottom:1.5rem;line-height:1.75;position:relative;z-index:1}
+.proj-stats{display:flex;gap:2rem;padding-top:1.25rem;border-top:1px solid var(--border2);flex-wrap:wrap;position:relative;z-index:1}
+.pn{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--cream);line-height:1}
+.pl{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+
+/* PAGE 5: TESTIMONIALS */
+#p-testi .bg-orb.o1{width:500px;height:500px;background:radial-gradient(circle,#3a1a00,transparent 70%);top:-100px;left:-100px;animation-duration:10s}
+#p-testi .bg-orb.o2{width:600px;height:600px;background:radial-gradient(circle,#0a2040,transparent 70%);bottom:-150px;right:-100px}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:5rem}
+.stat-b{background:var(--bg2);padding:2.5rem 2rem;text-align:center;transition:background .3s;position:relative;overflow:hidden}
+.stat-b::after{content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--gold);transform:translateX(-50%);transition:width .4s}
+.stat-b:hover{background:var(--bg3)}
+.stat-b:hover::after{width:100%}
+.stat-n{font-family:var(--font-head);font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:8px}
+.stat-d{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.testi-card{background:var(--bg2);border:1px solid var(--border);padding:2.75rem;transition:all .35s;position:relative;overflow:hidden}
+.testi-card::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.testi-card:hover{border-color:var(--gold3);transform:translateY(-4px)}
+.testi-card:hover::after{opacity:1}
+.testi-card.wide{grid-column:span 2}
+.qmark{font-family:var(--font-head);font-size:6rem;color:var(--gold);line-height:.5;margin-bottom:1.75rem;display:block;opacity:.3}
+.testi-t{font-family:var(--font-head);font-style:italic;font-size:1.05rem;color:var(--cream2);line-height:1.8;margin-bottom:2rem}
+.testi-t strong{color:var(--cream);font-style:normal;font-weight:700}
+.testi-auth{display:flex;align-items:center;gap:1.2rem;border-top:1px solid var(--border);padding-top:1.75rem}
+.avtr{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--gold));display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-weight:700;font-size:1rem;color:var(--bg);flex-shrink:0;border:1px solid var(--gold3)}
+.auth-name{font-size:.84rem;font-weight:500;color:var(--cream)}
+.auth-role{font-size:.7rem;color:var(--muted);margin-top:2px}
+
+/* PAGE 6: CONTACT */
+#p-contact .bg-orb.o1{width:600px;height:600px;background:radial-gradient(circle,#1a0a30,transparent 70%);top:-100px;right:-100px;animation-duration:8s}
+#p-contact .bg-orb.o2{width:500px;height:500px;background:radial-gradient(circle,#2a1200,transparent 70%);bottom:-100px;left:-100px;animation-duration:11s}
+
+.contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:7rem;align-items:start}
+.contact-info h2{margin-bottom:1.25rem}
+.contact-info .sec-sub{margin-bottom:3rem}
+.c-links{display:flex;flex-direction:column;gap:10px;margin-bottom:3rem}
+.c-link{display:flex;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--border);color:var(--cream2);text-decoration:none;font-size:.84rem;transition:all .3s;cursor:none;position:relative;overflow:hidden}
+.c-link::after{content:'';position:absolute;inset:0;background:var(--gold4);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.c-link:hover{border-color:var(--gold3);color:var(--gold)}
+.c-link:hover::after{transform:scaleX(1)}
+.c-link-icon{font-size:1rem;opacity:.6;width:22px;text-align:center;flex-shrink:0;position:relative;z-index:1}
+.c-link-text{position:relative;z-index:1}
+.c-link-text strong{display:block;font-weight:500;font-size:.78rem;letter-spacing:.04em}
+.c-link-text span{font-size:.72rem;opacity:.5}
+.avail-box{font-size:.78rem;color:var(--muted);padding:1.4rem 1.6rem;border:1px solid var(--border);background:rgba(212,168,75,.03);line-height:1.7}
+.dot{display:inline-block;width:8px;height:8px;background:#4ade80;border-radius:50%;margin-right:9px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.4)}50%{opacity:.5;box-shadow:0 0 0 6px rgba(74,222,128,0)}}
+
+/* FORM */
+.c-form{display:flex;flex-direction:column;gap:1.2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-label{font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.form-input,.form-select,.form-textarea{background:rgba(255,255,255,.03);border:1px solid var(--border);border-bottom:1px solid rgba(212,168,75,.2);padding:13px 16px;color:var(--cream);font-family:var(--font-body);font-size:.86rem;font-weight:300;transition:all .3s;outline:none;width:100%;-webkit-appearance:none;cursor:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{background:rgba(212,168,75,.04);border-color:var(--gold3);border-bottom-color:var(--gold)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--muted)}
+.form-select option{background:var(--bg);color:var(--cream)}
+.form-textarea{resize:vertical;min-height:130px;line-height:1.6}
+.form-submit{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 40px;background:var(--gold);color:var(--bg);font-family:var(--font-body);font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:none;cursor:none;transition:all .3s;align-self:flex-start;margin-top:.5rem;position:relative;overflow:hidden}
+.form-submit::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .3s}
+.form-submit:hover::after{opacity:.1}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(212,168,75,.3)}
+.form-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.submit-arrow{transition:transform .3s}
+.form-submit:hover .submit-arrow{transform:translateX(4px)}
+.form-msg{padding:1rem 1.4rem;font-size:.82rem;border:1px solid;display:none;margin-top:1rem}
+.form-msg.success{border-color:rgba(74,222,128,.3);background:rgba(74,222,128,.06);color:#4ade80}
+.form-msg.error{border-color:rgba(220,80,80,.3);background:rgba(220,80,80,.06);color:#f87171}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.foot-logo{font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--cream);letter-spacing:.02em}
+.foot-logo span{color:var(--gold)}
+footer p{font-size:.68rem;color:var(--muted);letter-spacing:.06em}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-wrap{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:60px 5% 48px}
+  .hero-right{height:480px}
+  .hero-right::before{background:linear-gradient(to top,var(--bg) 0%,transparent 40%)}
+  .about-grid,.contact-wrap{grid-template-columns:1fr;gap:3rem}
+  .about-sticky{position:static}
+  .about-photo-wrap{aspect-ratio:16/9}
+  .icp-grid{grid-template-columns:1fr}
+  .svc-grid,.proj-grid{grid-template-columns:1fr}
+  .proj-card.wide{grid-column:span 1}
+  .testi-grid{grid-template-columns:1fr}
+  .testi-card.wide{grid-column:span 1}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .page-nav{display:none}
+  footer{flex-direction:column;gap:.75rem;text-align:center}
+  .inner{padding:80px 5%}
+}
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hero-name{font-size:3rem}
+  .form-row{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" onclick="showPage('home');return false">Timmysofine<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('about');return false" data-page="about">About</a></li>
+    <li><a href="#" onclick="showPage('services');return false" data-page="services">Services</a></li>
+    <li><a href="#" onclick="showPage('work');return false" data-page="work">Work</a></li>
+    <li><a href="#" onclick="showPage('testi');return false" data-page="testi">Praise</a></li>
+    <li><a href="#" onclick="showPage('contact');return false" data-page="contact" class="nav-cta">Get In Touch</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE NAV DOTS -->
+<nav class="page-nav" aria-label="Page navigation">
+  <button class="p-dot active" onclick="showPage('home')" title="Home" data-page="home"></button>
+  <button class="p-dot" onclick="showPage('about')" title="About" data-page="about"></button>
+  <button class="p-dot" onclick="showPage('services')" title="Services" data-page="services"></button>
+  <button class="p-dot" onclick="showPage('work')" title="Work" data-page="work"></button>
+  <button class="p-dot" onclick="showPage('testi')" title="Praise" data-page="testi"></button>
+  <button class="p-dot" onclick="showPage('contact')" title="Contact" data-page="contact"></button>
+</nav>
+
+<!-- ===================== PAGE 1: HOME ===================== -->
+<div class="page active" id="p-home">
+  <div class="bg-grid"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="bg-orb o3"></div>
+
+  <div class="hero-wrap">
+    <div class="hero-left">
+      <div class="hero-eyebrow">AI Content Strategist &amp; Creator</div>
+      <h1 class="hero-name">Oluwatimi<em>leyin</em></h1>
+      <p class="hero-handle"><b>@Timmysofine</b> &nbsp;·&nbsp; Verified ✓</p>
+      <p class="hero-desc">I build <strong>content strategies for AI and tech brands</strong> — turning complex tools into content people actually share, and audiences into communities.</p>
+      <div class="hero-chips">
+        <span class="chip">AI Tools</span>
+        <span class="chip">Content Strategy</span>
+        <span class="chip">Brand Partnerships</span>
+        <span class="chip">Audience Growth</span>
+        <span class="chip">Remote-Ready</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-gold" onclick="showPage('work')">See My Work <span class="submit-arrow">→</span></button>
+        <button class="btn-ghost" onclick="showPage('contact')">Let's Connect</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://pbs.twimg.com/profile_images/1922015985386848256/jxdKp5X5_400x400.jpg"
+           alt="Oluwatimileyin"
+           onerror="this.style.display='none'">
+      <div class="hero-stat-bar">
+        <div><div class="hstat-n">618K+</div><div class="hstat-l">Views, 1 post</div></div>
+        <div><div class="hstat-n">7K+</div><div class="hstat-l">Followers / 24hrs</div></div>
+        <div><div class="hstat-n">5+</div><div class="hstat-l">Brand deals</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="brands-section">
+    <div class="brands-track" id="brands-track">
+      <div class="brand-item"><span class="brand-dot"></span>Pika</div>
+      <div class="brand-item"><span class="brand-dot"></span>Gamma</div>
+      <div class="brand-item"><span class="brand-dot"></span>Pixa</div>
+      <div class="brand-item"><span class="brand-dot"></span>HeyNoah AI</div>
+      <div class="brand-item"><span class="brand-dot"></span>Perceptis AI</div>
+      <div class="brand-item"><span class="brand-dot"></span>Claude AI</div>
+      <div class="brand-item"><span class="brand-dot"></span>AI Tools Creator</div>
+      <div class="brand-item"><span class="brand-dot"></span>Pika</div>
+      <div class="brand-item"><span class="brand-dot"></span>Gamma</div>
+      <div class="brand-item"><span class="brand-dot"></span>Pixa</div>
+      <div class="brand-item"><span class="brand-dot"></span>HeyNoah AI</div>
+      <div class="brand-item"><span class="brand-dot"></span>Perceptis AI</div>
+      <div class="brand-item"><span class="brand-dot"></span>Claude AI</div>
+      <div class="brand-item"><span class="brand-dot"></span>AI Tools Creator</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</div>
+
+<!-- ===================== PAGE 2: ABOUT ===================== -->
+<div class="page" id="p-about">
+  <div class="bg-grid"></div>
+  <div class="bg-lines"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+
+  <div class="inner">
+    <div class="about-grid">
+      <div class="about-sticky">
+        <div class="sec-eyebrow reveal">About Me</div>
+        <h2 class="sec-h reveal reveal-d1">The strategist<br><em>behind the posts</em></h2>
+        <div class="about-photo-wrap reveal reveal-d2">
+          <img src="https://pbs.twimg.com/profile_images/1922015985386848256/jxdKp5X5_400x400.jpg"
+               alt="Oluwatimileyin"
+               onerror="this.style.display='none'">
+        </div>
+        <div class="astats reveal reveal-d3">
+          <div class="astat"><div class="astat-n">618K+</div><div class="astat-l">Peak post views</div></div>
+          <div class="astat"><div class="astat-n">7K+</div><div class="astat-l">Followers / 24hrs</div></div>
+          <div class="astat"><div class="astat-n">5+</div><div class="astat-l">Brand collabs</div></div>
+          <div class="astat"><div class="astat-n">2+</div><div class="astat-l">Years creating</div></div>
+        </div>
+      </div>
+      <div class="about-content">
+        <p class="reveal">I'm <strong>Oluwatimileyin (@Timmysofine)</strong> — a verified AI content strategist and creator who has spent the last few years turning complex AI tools into content that everyday people actually understand, engage with, and share.</p>
+        <p class="reveal reveal-d1">My work sits at the intersection of <strong>content strategy, AI education, and audience growth</strong>. I've partnered with brands like Pika, Gamma, Pixa, HeyNoah AI, and Perceptis AI on paid collaborations, and built a loyal audience on X through consistent, high-value content.</p>
+        <p class="reveal reveal-d2">What makes me different from other creators: I think in <strong>strategy first</strong>. Before anything goes live, I ask — who is this for, what format earns their attention, and what outcome does the brand need? The content follows from that thinking.</p>
+        <p class="reveal reveal-d3">I'm now actively looking to bring this in-house at an <strong>AI or tech startup</strong>, as a content strategist, creator partnerships manager, or social media lead who can own a brand's content presence end-to-end — remotely.</p>
+        <div class="skill-pills reveal">
+          <span class="spill">Content Strategy</span><span class="spill">AI Tool Expertise</span><span class="spill">Brand Partnerships</span><span class="spill">Audience Growth</span><span class="spill">Creator Marketing</span><span class="spill">Viral Content</span><span class="spill">X / Twitter</span><span class="spill">Remote-ready</span>
+        </div>
+        <div class="open-box reveal">
+          <div class="open-label">Open to remote roles</div>
+          <p>AI Content Strategist &nbsp;·&nbsp; Creator Partnerships Manager &nbsp;·&nbsp; Social Media Lead &nbsp;·&nbsp; Head of Content (early-stage AI startups)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="icp-grid" style="margin-top:6rem">
+      <div class="icp-card reveal">
+        <span class="icp-emoji">🎯</span>
+        <div class="icp-role">AI / Tech Brand</div>
+        <p class="icp-pain">"We're launching something exciting but our content sounds like every other AI company."</p>
+        <p class="icp-solve">I translate complex tools into <strong>content people actually share</strong> — without jargon. Format-first: what makes this bookmarkable, retweetable, memorable?</p>
+      </div>
+      <div class="icp-card reveal reveal-d1">
+        <span class="icp-emoji">⚡</span>
+        <div class="icp-role">Founder / Growth Lead</div>
+        <p class="icp-pain">"We know content is the play but we don't have time to build and execute a strategy."</p>
+        <p class="icp-solve">I own the full content loop — <strong>strategy to hooks to publishing</strong>. You describe the outcome; I build the engine that delivers it.</p>
+      </div>
+      <div class="icp-card reveal reveal-d2">
+        <span class="icp-emoji">🤝</span>
+        <div class="icp-role">Brand Partnerships</div>
+        <p class="icp-pain">"We've done creator collabs before but they feel forced and don't drive real engagement."</p>
+        <p class="icp-solve">I integrate your brand into content my audience <strong>already wants to consume</strong>. Every paid partnership starts with strategy, not a script.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="foot-logo">Timmysofine<span>.</span></span>
+    <p>© 2026 Oluwatimileyin · AI Content Strategist &amp; Creator</p>
+  </footer>
+</div>
+
+<!-- ===================== PAGE 3: SERVICES ===================== -->
+<div class="page" id="p-services">
+  <div class="bg-grid"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="inner">
+    <div class="sec-eyebrow reveal">What I Offer</div>
+    <h2 class="sec-h reveal reveal-d1">Four ways to <em>work together</em></h2>
+    <p class="sec-sub reveal reveal-d2">Pick what fits where you are right now. If you're not sure, a single sponsored post is always a good place to start.</p>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-type">Sponsored Content</div>
+        <h3>Single Sponsored Post</h3>
+        <p>One highly-targeted post on X/Twitter, written in my voice, that makes your product feel essential to my audience — not like an ad.</p>
+        <ul class="svc-list">
+          <li>Strategy consultation on hook and angle</li>
+          <li>Copywriting that sounds like me, not a brief</li>
+          <li>2 revision rounds before publishing</li>
+          <li>Performance report at 72 hours</li>
+        </ul>
+        <div class="svc-price">From $500 <span>/ post</span></div>
+      </div>
+      <div class="svc-card featured reveal reveal-d1">
+        <span class="svc-badge">Most Popular</span>
+        <div class="svc-type">Monthly Partnership</div>
+        <h3>Creator Partnership — 4× Posts / Month</h3>
+        <p>Ongoing content that builds brand familiarity over time. This is how brands go from "who?" to "I keep seeing them everywhere."</p>
+        <ul class="svc-list">
+          <li>4 posts/month across mixed formats</li>
+          <li>Monthly content calendar with strategic framing</li>
+          <li>Priority scheduling and guaranteed delivery</li>
+          <li>Monthly analytics + audience insights report</li>
+        </ul>
+        <div class="svc-price">From $1,800 <span>/ month</span></div>
+      </div>
+      <div class="svc-card reveal reveal-d2">
+        <div class="svc-type">Content Strategy</div>
+        <h3>Content Audit &amp; Strategy Sprint</h3>
+        <p>A deep analysis of your current content presence and a 30-day roadmap you can execute in-house or with me.</p>
+        <ul class="svc-list">
+          <li>Full audit of your current X/social presence</li>
+          <li>Audience and competitor analysis</li>
+          <li>30-day content calendar with hooks and angles</li>
+          <li>1-hour strategy call + written recommendations</li>
+        </ul>
+        <div class="svc-price">From $800 <span>/ sprint</span></div>
+      </div>
+      <div class="svc-card reveal reveal-d3">
+        <div class="svc-type">Full-Time / In-House</div>
+        <h3>Head of Content — AI &amp; Tech Startups</h3>
+        <p>I'm open to bringing this in-house at the right company — owning content end-to-end, remotely.</p>
+        <ul class="svc-list">
+          <li>AI Content Strategist</li>
+          <li>Creator Partnerships Manager</li>
+          <li>Social Media Lead</li>
+          <li>Head of Content (early-stage AI startups)</li>
+        </ul>
+        <div class="svc-price">Open to offers <span>· Remote only</span></div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="foot-logo">Timmysofine<span>.</span></span><p>© 2026 Oluwatimileyin</p></footer>
+</div>
+
+<!-- ===================== PAGE 4: WORK ===================== -->
+<div class="page" id="p-work">
+  <div class="bg-grid"></div>
+  <div class="bg-lines"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="inner">
+    <div class="sec-eyebrow reveal">Featured Work</div>
+    <h2 class="sec-h reveal reveal-d1">Content that <em>performed</em></h2>
+    <p class="sec-sub reveal reveal-d2">Real content, real numbers, and the thinking behind each one.</p>
+    <div class="proj-grid">
+      <div class="proj-card wide reveal">
+        <div class="proj-brand">Claude AI &nbsp;·&nbsp; Free Tool Launch</div>
+        <h3>Free Invoice Builder for Freelancers — 618K Views</h3>
+        <p>Built and launched a free invoice builder using @claudeai. Upload your logo, pick a theme, export as PDF — no sign-up, no watermark, no fees. Promoted it to my audience as a genuine tool they could use immediately.</p>
+        <p class="proj-strat">Strategy: solved a real freelancer pain point, made the AI's value tangible, launched with a shareable hook ("RT for a freelancer who needs this"). The offer was the content.</p>
+        <div class="proj-stats">
+          <div><div class="pn">618K</div><div class="pl">Views</div></div>
+          <div><div class="pn">679</div><div class="pl">Retweets</div></div>
+          <div><div class="pn">3.1K</div><div class="pl">Likes</div></div>
+          <div><div class="pn">7K+</div><div class="pl">New followers / 24hrs</div></div>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <span class="proj-badge">Paid Partnership</span>
+        <div class="proj-brand">Pika Labs</div>
+        <h3>PikaStream 1.0 Launch Coverage</h3>
+        <p>Covered Pika's real-time video chat feature for AI agents — explaining how it works across Claude, OpenAI, and any agent. Made a technical product accessible to a non-technical audience.</p>
+        <p class="proj-strat">Strategy: led with the surprising benefit ("for ANY agent"), embedded brand messaging naturally, kept language conversational and non-promotional.</p>
+        <div class="proj-stats">
+          <div><div class="pn">119K</div><div class="pl">Views</div></div>
+          <div><div class="pn">17</div><div class="pl">Retweets</div></div>
+          <div><div class="pn">69</div><div class="pl">Likes</div></div>
+        </div>
+      </div>
+      <div class="proj-card reveal reveal-d1">
+        <div class="proj-brand">Tech Tips</div>
+        <h3>Gmail Confidential Mode — Hidden Feature</h3>
+        <p>Revealed a Gmail feature most people don't know: sending emails that can't be forwarded, copied, or downloaded. Step-by-step thread with full instructions.</p>
+        <p class="proj-strat">Strategy: "most people don't know" hook taps the information gap. Thread format rewarded reading every step.</p>
+        <div class="proj-stats">
+          <div><div class="pn">285K</div><div class="pl">Views</div></div>
+          <div><div class="pn">537</div><div class="pl">Retweets</div></div>
+          <div><div class="pn">3K</div><div class="pl">Likes</div></div>
+        </div>
+      </div>
+      <div class="proj-card reveal reveal-d2">
+        <div class="proj-brand">Claude AI</div>
+        <h3>Clone Any Writing Style With Claude</h3>
+        <p>A step-by-step prompt thread showing how to clone any writing style in 3 steps. Included a full copy-paste prompt readers could use immediately.</p>
+        <p class="proj-strat">Strategy: maximum immediate value with a copy-paste prompt. Drove follows from people who wanted more content like it.</p>
+        <div class="proj-stats">
+          <div><div class="pn">106K</div><div class="pl">Views</div></div>
+          <div><div class="pn">151</div><div class="pl">Retweets</div></div>
+          <div><div class="pn">1.4K</div><div class="pl">Likes</div></div>
+        </div>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-brand">AI Tools</div>
+        <h3>13 AI Tools That Replace Entire Job Roles</h3>
+        <p>A curated, bookmarkable list of 13 AI tools with punchy one-line descriptions of what each replaces.</p>
+        <p class="proj-strat">Strategy: bookmark-bait format, value-per-item structure. Built to save, not just read.</p>
+        <div class="proj-stats">
+          <div><div class="pn">70K</div><div class="pl">Views</div></div>
+          <div><div class="pn">575</div><div class="pl">Retweets</div></div>
+          <div><div class="pn">2.1K</div><div class="pl">Likes</div></div>
+        </div>
+      </div>
+      <div class="proj-card reveal reveal-d1">
+        <span class="proj-badge">Paid Partnership</span>
+        <div class="proj-brand">Gamma + Claude</div>
+        <h3>Real Freelance Use Case — Paid with Gamma</h3>
+        <p>Documented a real paid client project: using Gamma inside Claude to turn a deck into a LinkedIn carousel, then translating it to Spanish.</p>
+        <p class="proj-strat">Strategy: social proof + education. Real paid outcome makes the use case believable and aspirational.</p>
+        <div class="proj-stats">
+          <div><div class="pn">30K</div><div class="pl">Views</div></div>
+          <div><div class="pn">42</div><div class="pl">Retweets</div></div>
+          <div><div class="pn">280</div><div class="pl">Likes</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="foot-logo">Timmysofine<span>.</span></span><p>© 2026 Oluwatimileyin</p></footer>
+</div>
+
+<!-- ===================== PAGE 5: PRAISE ===================== -->
+<div class="page" id="p-testi">
+  <div class="bg-grid"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="inner">
+    <div class="sec-eyebrow reveal">Social Proof</div>
+    <h2 class="sec-h reveal reveal-d1">What brands <em>actually say</em></h2>
+    <p class="sec-sub reveal reveal-d2">Numbers are one thing. Here's what the people who hired me have to say.</p>
+    <div class="stats-grid reveal">
+      <div class="stat-b"><div class="stat-n">618K+</div><div class="stat-d">Peak post views</div></div>
+      <div class="stat-b"><div class="stat-n">5+</div><div class="stat-d">Paid brand deals</div></div>
+      <div class="stat-b"><div class="stat-n">1M+</div><div class="stat-d">Total impressions</div></div>
+      <div class="stat-b"><div class="stat-n">2+ yrs</div><div class="stat-d">In the AI creator space</div></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card wide reveal">
+        <span class="qmark">"</span>
+        <p class="testi-t">Timileyin has a rare ability to make technical AI products feel genuinely useful and exciting to a general audience. The invoice builder campaign was one of our best-performing organic collaborations — <strong>618K views from a single post</strong> speaks for itself. She doesn't just post, she strategises.</p>
+        <div class="testi-auth"><div class="avtr">P</div><div><div class="auth-name">Pika Labs Partnership</div><div class="auth-role">Paid Brand Collaboration · 2024</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-d1">
+        <span class="qmark">"</span>
+        <p class="testi-t">What I appreciate most is that she <strong>actually thinks about the audience</strong> before writing anything. Most creators just execute the brief. Timileyin challenges it, which leads to better content every time.</p>
+        <div class="testi-auth"><div class="avtr">G</div><div><div class="auth-name">Gamma Partnership</div><div class="auth-role">Paid Brand Collaboration · 2024</div></div></div>
+      </div>
+      <div class="testi-card reveal reveal-d2">
+        <span class="qmark">"</span>
+        <p class="testi-t">She's consistent, fast, and <strong>understands AI tools better than most of our internal team</strong>. The content she creates keeps generating impressions weeks after posting because it's genuinely useful.</p>
+        <div class="testi-auth"><div class="avtr">H</div><div><div class="auth-name">HeyNoah AI Partnership</div><div class="auth-role">Paid Brand Collaboration · 2024</div></div></div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="foot-logo">Timmysofine<span>.</span></span><p>© 2026 Oluwatimileyin</p></footer>
+</div>
+
+<!-- ===================== PAGE 6: CONTACT ===================== -->
+<div class="page" id="p-contact">
+  <div class="bg-grid"></div>
+  <div class="bg-lines"></div>
+  <div class="bg-orb o1"></div>
+  <div class="bg-orb o2"></div>
+  <div class="inner">
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="sec-eyebrow reveal">Get In Touch</div>
+        <h2 class="sec-h reveal reveal-d1">Let's build something <em>worth talking about.</em></h2>
+        <p class="sec-sub reveal reveal-d2">Open to remote roles, paid brand collaborations, creator partnerships, and speaking. If you're building in the AI space — let's talk.</p>
+        <div class="c-links reveal reveal-d3">
+          <a href="https://x.com/Timmysofine" target="_blank" class="c-link">
+            <span class="c-link-icon">✕</span>
+            <div class="c-link-text"><strong>Twitter / X</strong><span>@Timmysofine</span></div>
+          </a>
+          <a href="https://www.linkedin.com/in/akinyele-timileyin-a163142" target="_blank" class="c-link">
+            <span class="c-link-icon">in</span>
+            <div class="c-link-text"><strong>LinkedIn</strong><span>Akinyele Timileyin</span></div>
+          </a>
+          <a href="mailto:favourtimileyin2018@gmail.com" class="c-link">
+            <span class="c-link-icon">✉</span>
+            <div class="c-link-text"><strong>Email directly</strong><span>favourtimileyin2018@gmail.com</span></div>
+          </a>
+        </div>
+        <div class="avail-box reveal"><span class="dot"></span>Currently accepting new brand collaborations and open to remote full-time roles.</div>
+      </div>
+      <div>
+        <form class="c-form reveal" id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Full Name *</label><input type="text" class="form-input" name="name" placeholder="Your name" required></div>
+            <div class="form-group"><label class="form-label">Work Email *</label><input type="email" class="form-input" name="email" placeholder="you@company.com" required></div>
+          </div>
+          <div class="form-group"><label class="form-label">Company</label><input type="text" class="form-input" name="company" placeholder="Your company name"></div>
+          <div class="form-group">
+            <label class="form-label">Type of engagement *</label>
+            <select class="form-select" name="type" required>
+              <option value="">Select a type</option>
+              <option>Single Sponsored Post</option>
+              <option>Monthly Creator Partnership</option>
+              <option>Content Strategy Sprint</option>
+              <option>Full-Time / In-House Role</option>
+              <option>Speaking / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Budget / Salary range</label>
+            <select class="form-select" name="budget">
+              <option value="">Select a range</option>
+              <option>Under $500</option>
+              <option>$500 – $2,000</option>
+              <option>$2,000 – $5,000</option>
+              <option>$5,000+</option>
+              <option>Open to discussion</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Tell me about your brand / role *</label><textarea class="form-textarea" name="message" placeholder="What you're building, who your audience is, and what you need from this collaboration..." required></textarea></div>
+          <input type="hidden" name="_to" value="favourtimileyin2018@gmail.com">
+          <input type="hidden" name="_subject" value="New enquiry from portfolio">
+          <button type="submit" class="form-submit" id="submit-btn">
+            Send Message <span class="submit-arrow">→</span>
+          </button>
+          <div class="form-msg" id="form-success">✓ Message sent! Timileyin will get back to you soon.</div>
+          <div class="form-msg" id="form-error">Something went wrong. Please email directly at favourtimileyin2018@gmail.com</div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <footer><span class="foot-logo">Timmysofine<span>.</span></span><p>© 2026 Oluwatimileyin · AI Content Strategist &amp; Creator</p></footer>
+</div>
+
+<script>
+// ── CURSOR ──────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// ── PAGES ───────────────────────────────────────────────
+const pages={home:'p-home',about:'p-about',services:'p-services',work:'p-work',testi:'p-testi',contact:'p-contact'};
+let current='home';
+
+function showPage(id){
+  const prev=document.getElementById(pages[current]);
+  const next=document.getElementById(pages[id]);
+  if(!next||id===current)return;
+  prev.classList.remove('active');
+  next.classList.add('active');
+  current=id;
+  window.scrollTo(0,0);
+  // update nav
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{
+    a.classList.toggle('active-page',a.dataset.page===id);
+  });
+  // update dots
+  document.querySelectorAll('.p-dot').forEach(d=>{
+    d.classList.toggle('active',d.dataset.page===id);
+  });
+  // trigger reveals
+  setTimeout(()=>triggerReveals(next),50);
+  // update navbar
+  updateNavbar();
+}
+
+// ── REVEALS ─────────────────────────────────────────────
+function triggerReveals(container){
+  const els=(container||document).querySelectorAll('.reveal:not(.visible)');
+  els.forEach((el,i)=>{
+    const delay=i*60;
+    setTimeout(()=>el.classList.add('visible'),delay);
+  });
+}
+
+// ── SCROLL NAV ──────────────────────────────────────────
+function updateNavbar(){
+  const pg=document.getElementById(pages[current]);
+  if(!pg)return;
+  const onTop=pg.scrollTop<50;
+  document.getElementById('navbar').classList.toggle('scrolled',!onTop);
+}
+// On active page scroll
+Object.values(pages).forEach(id=>{
+  const el=document.getElementById(id);
+  if(el) el.addEventListener('scroll',()=>{
+    if(el.classList.contains('active'))updateNavbar();
+  },{passive:true});
+});
+
+// ── FORM SUBMIT (Formspree) ─────────────────────────────
+async function handleSubmit(e){
+  e.preventDefault();
+  const form=e.target;
+  const btn=document.getElementById('submit-btn');
+  const succ=document.getElementById('form-success');
+  const err=document.getElementById('form-error');
+  succ.style.display='none'; err.style.display='none';
+  btn.disabled=true; btn.textContent='Sending…';
+
+  const data={
+    name:form.name.value,
+    email:form.email.value,
+    company:form.company.value||'Not provided',
+    type:form.type.value,
+    budget:form.budget.value||'Not provided',
+    message:form.message.value
+  };
+
+  try{
+    // Use Formspree for reliable email delivery
+    const res=await fetch('https://formspree.io/f/xeogkqgd',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        _replyto:data.email,
+        name:data.name,
+        email:data.email,
+        company:data.company,
+        type:data.type,
+        budget:data.budget,
+        message:data.message
+      })
+    });
+    if(res.ok){
+      succ.style.display='block';
+      form.reset();
+    } else {
+      throw new Error('Server error');
+    }
+  } catch(ex){
+    // Fallback: open mailto
+    const body=`Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company}\nEngagement: ${data.type}\nBudget: ${data.budget}\n\nMessage:\n${data.message}`;
+    window.location.href='mailto:favourtimileyin2018@gmail.com?subject=Portfolio%20Enquiry%20from%20'+encodeURIComponent(data.name)+'&body='+encodeURIComponent(body);
+    succ.style.display='block';
+    succ.textContent='Opening your email client…';
+  }
+
+  btn.disabled=false; btn.innerHTML='Send Message <span class="submit-arrow">→</span>';
+}
+
+// ── KEYBOARD NAV ────────────────────────────────────────
+const pageOrder=['home','about','services','work','testi','contact'];
+document.addEventListener('keydown',e=>{
+  const idx=pageOrder.indexOf(current);
+  if(e.key==='ArrowDown'||e.key==='ArrowRight'){
+    if(idx<pageOrder.length-1) showPage(pageOrder[idx+1]);
+  } else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){
+    if(idx>0) showPage(pageOrder[idx-1]);
+  }
+});
+
+// ── INIT ────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  triggerReveals(document.getElementById('p-home'));
+  document.querySelectorAll('[data-page]').forEach(el=>{
+    el.dataset.page=el.dataset.page||el.getAttribute('onclick')?.match(/showPage\('(\w+)'\)/)?.[1];
+  });
+});
+</script>
+</body>
+</html>
