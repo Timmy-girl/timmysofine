@@ -10,14 +10,6 @@ description: >
   app launch", "iOS store screens", "app store creative", "store listing visuals", "splashy app
   store screens", "app-store-screens".
 argument-hint: <brand-md-or-brand-spec-or-app-store-url> [product-screenshots-or-figma-url] [reference=<url-or-path>] [count=5|6] [--quick] [--config <path>]
-required-capabilities:
-  - mcp__claude_ai_pika__analyze_media
-  - mcp__claude_ai_pika__capture_website
-  - mcp__claude_ai_pika__fetch_appstore_screens
-  - mcp__claude_ai_pika__generate_image
-  - mcp__claude_ai_pika__html_to_png
-  - mcp__claude_ai_pika__identity_balance
-  - mcp__claude_ai_pika__upload_asset
 ---
 
 # App Store Screens

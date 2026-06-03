@@ -14,18 +14,6 @@ description: >
   ads (use content-video); app-sizzle is specifically for iOS app teaser videos
   sourced from App Store screens or real app UI.
 argument-hint: <app-name-or-url> [screens=<app-store-url|website-url|paths>] [logo=<path-or-url>] [aspect=16:9|9:16|1:1] [variants=16:9,9:16,1:1]
-required-capabilities:
-  - mcp__claude_ai_pika__analyze_media
-  - mcp__claude_ai_pika__capture_website
-  - mcp__claude_ai_pika__fetch_appstore_screens
-  - mcp__claude_ai_pika__generate_image
-  - mcp__claude_ai_pika__generate_reference_video
-  - mcp__claude_ai_pika__identity_balance
-  - mcp__claude_ai_pika__edit_reframe
-  - mcp__claude_ai_pika__edit_text_overlay
-  - mcp__claude_ai_pika__task_status
-  - mcp__claude_ai_pika__task_cancel
-  - mcp__claude_ai_pika__upload_asset
 ---
 
 # App Sizzle — GPT-Image-2 Enhanced iOS App Teaser

@@ -14,19 +14,6 @@ description: >
   audio-only harmony (use `auto-harmonise` for "just add harmony to this audio"),
   or multi-person video (single user + AI twin only).
 argument-hint: "<video-url> [--avatar <url>] [--harmony-vol 0.4] [--autotune-strength 0.7] [--key \"A minor\"] [--orientation horizontal|vertical] [--no-harmony] [--no-autotune]"
-required-capabilities:
-  - mcp__claude_ai_pika__extract_audio_from_video
-  - mcp__claude_ai_pika__edit_audio_autotune
-  - mcp__claude_ai_pika__generate_harmony
-  - mcp__claude_ai_pika__generate_lipsync
-  - mcp__claude_ai_pika__edit_split_screen
-  - mcp__claude_ai_pika__identity_avatar_url
-  - mcp__claude_ai_pika__identity_set_avatar
-  - mcp__claude_ai_pika__upload_asset
-  - mcp__claude_ai_pika__edit_trim
-  - mcp__claude_ai_pika__edit_audio_separate
-  - mcp__claude_ai_pika__task_status
-  - mcp__claude_ai_pika__generate_image
 ---
 
 # /pika:duet-singing

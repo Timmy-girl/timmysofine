@@ -8,18 +8,6 @@ description: >
   NOT for: subtitles/captions (use add_captions or video-captions), transcription only
   (use transcribe_audio directly), or translating on-screen text overlays.
 argument-hint: "<video-url> --to <language> [--with-lipsync] [--no-bgm]"
-required-capabilities:
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__upload_asset
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__extract_audio_from_video
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__transcribe_audio
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__clone_voice
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__dub_video
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__task_status
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__generate_speech
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__edit_audio_replace
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__edit_audio_stitch
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__add_captions
-  - mcp__00808d22-b185-4480-b860-939ca38f9d3d__edit_lipsync
 ---
 
 <!-- source-of-truth: pika-claude-plugin/skills/language-swap -->

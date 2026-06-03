@@ -11,10 +11,6 @@ description: >
   "i want a brand that feels like [X] + [Y]", "rebrand my [thing]", "visual identity for [thing]",
   "build-a-brand".
 argument-hint: <idea-or-url-or-reference-brands> [photos=<paths-or-urls>] [refresh=<existing-brand>] [--quick] [--full] [--config <path>]
-required-capabilities:
-  - mcp__claude_ai_pika__generate_image
-  - mcp__claude_ai_pika__task_status
-  - mcp__claude_ai_pika__identity_balance
 ---
 
 # Build a Brand

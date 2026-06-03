@@ -9,26 +9,6 @@ description: >-
   Pika MCP. Uses a supplied brand kit folder (`brand.json` or an exported build-a-brand kit with
   `brand.md`, tokens, logo assets); if no kit exists, run build-a-brand first.
 argument-hint: <product-url> --founder "<name, role>" [--photo <path|url|generate>] [brand-kit=<path>] [aspect=16:9|9:16|1:1] [--quick] [--config <path>]
-required-capabilities:
-  - mcp__claude_ai_pika__add_captions
-  - mcp__claude_ai_pika__analyze_brief
-  - mcp__claude_ai_pika__analyze_media
-  - mcp__claude_ai_pika__capture_website
-  - mcp__claude_ai_pika__edit_audio_mix
-  - mcp__claude_ai_pika__edit_concat
-  - mcp__claude_ai_pika__edit_video_compose
-  - mcp__claude_ai_pika__edit_text_overlay
-  - mcp__claude_ai_pika__extract_frame
-  - mcp__claude_ai_pika__generate_image
-  - mcp__claude_ai_pika__generate_music
-  - mcp__claude_ai_pika__generate_reference_video
-  - mcp__claude_ai_pika__generate_slide_animation
-  - mcp__claude_ai_pika__html_to_png
-  - mcp__claude_ai_pika__identity_balance
-  - mcp__claude_ai_pika__render_html_animation
-  - mcp__claude_ai_pika__task_status
-  - mcp__claude_ai_pika__task_cancel
-  - mcp__claude_ai_pika__upload_asset
 ---
 
 # founder-product-video

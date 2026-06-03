@@ -11,10 +11,6 @@ description: >
   cleanly), choir-style 4-part harmony (single third-above only), or autotuning a
   recording (use `/pika:autotune` / `edit_audio_autotune` for pitch correction).
 argument-hint: "<audio-url> [--key \"A minor\"] [--harmony-vol 0.4] [--no-trim] [--with-harmony-only]"
-required-capabilities:
-  - mcp__claude_ai_pika__generate_harmony
-  - mcp__claude_ai_pika__edit_audio_separate
-  - mcp__claude_ai_pika__upload_asset
 ---
 
 # /pika:auto-harmonise
