@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "skills": {
+    "app-sizzle": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/app-sizzle/SKILL.md",
+      "computedHash": "e32d07d610108aec0e86ed31a26c47d28b75820fa07db6b53a01229cd7b1ac74"
+    },
+    "app-store-screens": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/app-store-screens/SKILL.md",
+      "computedHash": "31fa29c4e561d87f05aa09be8a683aba3aef607c2197d763c23d8502ef188214"
+    },
+    "auto-harmonise": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/auto-harmonise/SKILL.md",
+      "computedHash": "9852e570d9d5bdd08de225e1803678eec68f2effd5e7b82151d8f6b85a8b42a4"
+    },
+    "baseball-trend": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/baseball-trend/SKILL.md",
+      "computedHash": "7045b2a8cc1d1794be6603166d389f516ce0228eb9aee5289f47dcaecd40d120"
+    },
+    "build-a-brand": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/build-a-brand/SKILL.md",
+      "computedHash": "24f65b1f67305f524eb0faf446615072a9168ad98eb1498cc7e16cab2b4153b0"
+    },
+    "duet-singing": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/duet-singing/SKILL.md",
+      "computedHash": "f586843b811c1798abfe7226089eb8148513df588adb8a49cc11e3c5d235ba30"
+    },
+    "explainer": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/explainer/SKILL.md",
+      "computedHash": "80b8a6faf8be8880fcb4ebe85bf692a165ce5ba2ebc9639bbf78616b5b656f25"
+    },
+    "founder-product-video": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/founder-product-video/SKILL.md",
+      "computedHash": "96f030a89e1c5af879f0ec284718a0eb2ba649d4b751b4d383d649fdf93429da"
+    },
+    "kiss-cam": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/kiss-cam/SKILL.md",
+      "computedHash": "94e2f91d5e71fa893d2513b035cd82d25351a1c8521d6c04882eb01fb3e23a25"
+    },
+    "language-swap": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/language-swap/SKILL.md",
+      "computedHash": "85e9daebcfd21c6d79bb3be44f3157ecbe09d9e8de630dbad3eaeb00545cd99c"
+    },
+    "podcast": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/podcast/SKILL.md",
+      "computedHash": "87fc384f5588f6c1065f3822db5fa7d7a4628970ac21357e94a3fa5c5d9b8239"
+    },
+    "ugc-ads": {
+      "source": "Pika-Labs/Pika-Plugins",
+      "ref": "staging",
+      "sourceType": "github",
+      "skillPath": "skills/ugc-ads/SKILL.md",
+      "computedHash": "8b78ffed8415e1f65f8359c1222b637e6dcb4f504147fb38a745fb709f528ed5"
+    }
+  }
+}
