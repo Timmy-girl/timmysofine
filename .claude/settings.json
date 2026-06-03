@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for skill in /home/user/timmysofine/.agents/skills/*/; do ln -sf \"$skill\" ~/.claude/skills/\"$(basename $skill)\"; done"
+          }
+        ]
+      }
+    ]
+  }
+}
